@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Safety First · Perfect Shot Checklist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b1e33;
+      --secondary: #475569;
+      --accent: #3b82f6;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--primary);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .memo-container {
+      background: var(--card-bg);
+      max-width: 700px;
+      width: 100%;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .checklist-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      transition: all 0.1s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checklist-item::before {
+      content: attr(data-letter);
+      position: absolute;
+      right: -5px;
+      bottom: -15px;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(11, 30, 51, 0.04);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .check-icon {
+      font-size: 1.2rem;
+      color: var(--success);
+      background: #ecfdf5;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      flex-shrink: 0;
+      z-index: 1;
+      font-weight: 600;
+    }
+
+    .checklist-text {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      line-height: 1.4;
+      z-index: 1;
+      font-weight: 500;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 20px;
+    }
+
+    .btn-download {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .btn-download:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      background: #0f2a46;
+    }
+
+    @media (max-width: 500px) {
+      .checklist-item {
+        padding: 12px 14px;
+      }
+      .checklist-text {
+        font-size: 0.85rem;
+      }
+      .memo-container {
+        padding: 18px;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .controls {
+        display: none;
+      }
+      .memo-container {
+        box-shadow: none;
+        border: none;
+        padding: 10px;
+      }
+      .checklist-item::before {
+        color: rgba(0, 0, 0, 0.05) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="memo-container">
+  <header>
+    <h1>Perfect Shot Checklist</h1>
+  </header>
+
+  <div class="checklist-grid">
+    <div class="checklist-item" data-letter="1">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">The skin is wiped clean of dust with a damp wipe.</div>
+    </div>
+
+    <div class="checklist-item" data-letter="2">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">Nails and cuticles are wiped dry (no greasy shine from cream).</div>
+    </div>
+
+    <div class="checklist-item" data-letter="3">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">The smartphone camera is wiped clean, and a macro lens is attached.</div>
+    </div>
+
+    <div class="checklist-item" data-letter="4">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">The lamp is positioned so an even light reflection is visible on the polish.</div>
+    </div>
+
+    <div class="checklist-item" data-letter="5">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">No unnecessary items are in the frame (dusty gloves, dirty wipes).</div>
+    </div>
+
+    <div class="checklist-item" data-letter="6">
+      <div class="check-icon">□</div>
+      <div class="checklist-text">The focus is sharply set on the cuticle line.</div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-download" onclick="window.print();">
+    Download Checklist (PDF)
+  </button>
+</div>
+
+</body>
+</html>
